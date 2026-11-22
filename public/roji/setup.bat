@@ -1,6 +1,6 @@
 @echo off
 echo ===================================================
-echo Setting up Digital Image Processing Environment...
+echo Setting up Neural Networks Practical Environment...
 echo ===================================================
 
 python --version
@@ -16,11 +16,11 @@ python -m pip install -r requirements.txt
 
 echo.
 echo Verifying installation...
-python -c "import cv2, numpy, matplotlib, skimage; print('[SUCCESS] DIP Environment Ready! OpenCV:', cv2.__version__, '| NumPy:', numpy.__version__, '| Matplotlib:', matplotlib.__version__, '| Scikit-Image:', skimage.__version__)"
+python -c "import torch, torchvision, tensorflow as tf, numpy, matplotlib, sklearn; print('[SUCCESS] Neural Networks Environment Ready! PyTorch:', torch.__version__, '| TensorFlow:', tf.__version__, '| NumPy:', numpy.__version__)"
 
 echo.
 echo ===================================================
-echo Setup complete! You can now run any of the 25 DIP programs:
-echo Example: python image_loading_grayscale.py
+echo Setup complete! You can now run any of the practical programs:
+echo Example: python 01_basic_nn_tensorflow.py
 echo ===================================================
 pause

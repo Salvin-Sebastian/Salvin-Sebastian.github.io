@@ -1,4 +1,6 @@
-opencv-python
+torch
+torchvision
+tensorflow
 numpy
 matplotlib
-scikit-image
+scikit-learn

@@ -15,14 +15,22 @@ if (!fs.existsSync(destRojiDir)) {
   fs.mkdirSync(destRojiDir, { recursive: true });
 }
 
+// Clean out existing files in public/roji/ to remove any stale DIP files
+console.log('Cleaning public/roji/ directory...');
+const existingDestFiles = fs.readdirSync(destRojiDir);
+for (const file of existingDestFiles) {
+  const filePath = path.join(destRojiDir, file);
+  try {
+    if (fs.statSync(filePath).isFile()) {
+      fs.unlinkSync(filePath);
+    }
+  } catch (e) {
+    // ignore
+  }
+}
+
 console.log('Syncing files from roji/ to public/roji/...');
 const files = fs.readdirSync(srcRojiDir);
-
-// Ensure no stale notebook exists in public/roji
-const staleNb = path.join(destRojiDir, 'DIP_Practical_Notebook.ipynb');
-if (fs.existsSync(staleNb)) {
-  fs.unlinkSync(staleNb);
-}
 
 let copiedCount = 0;
 for (const file of files) {
@@ -40,16 +48,19 @@ console.log(`Copied ${copiedCount} files to public/roji/`);
 
 // Create ZIP bundle of all files
 try {
-  const zipPath = path.join(destRojiDir, 'dip_practical_programs.zip');
+  const primaryZip = path.join(destRojiDir, 'neural_networks_practical.zip');
   console.log('Creating ZIP archive of roji folder...');
   if (process.platform === 'win32') {
     // Windows PowerShell Compress-Archive
-    execSync(`powershell -NoProfile -Command "Compress-Archive -Path '${srcRojiDir}\\*' -DestinationPath '${zipPath}' -Force"`, { stdio: 'inherit' });
+    execSync(`powershell -NoProfile -Command "Compress-Archive -Path '${srcRojiDir}\\*' -DestinationPath '${primaryZip}' -Force"`, { stdio: 'inherit' });
   } else {
     // Unix zip
-    execSync(`cd "${srcRojiDir}" && zip -r "${zipPath}" ./*`, { stdio: 'inherit' });
+    execSync(`cd "${srcRojiDir}" && zip -r "${primaryZip}" ./*`, { stdio: 'inherit' });
   }
-  console.log('ZIP archive created successfully at public/roji/dip_practical_programs.zip');
+  // Create compatibility copies
+  fs.copyFileSync(primaryZip, path.join(destRojiDir, 'nn_practical_programs.zip'));
+  fs.copyFileSync(primaryZip, path.join(destRojiDir, 'dip_practical_programs.zip'));
+  console.log('ZIP archive created successfully at public/roji/neural_networks_practical.zip');
 } catch (err) {
   console.warn('Could not create ZIP archive via CLI command, skipping ZIP creation:', err.message);
 }
