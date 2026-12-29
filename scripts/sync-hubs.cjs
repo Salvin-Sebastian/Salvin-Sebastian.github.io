@@ -7,7 +7,6 @@ const {
   generateHubIndex,
   isGeneratedHubHtml,
   normalizeRelPath,
-  resolveUniqueSubdir,
   resolveZipName
 } = require('./generate-hub-index.cjs');
 
@@ -113,13 +112,12 @@ function findGeneratedHubPaths(dir, baseDir = dir) {
   return found;
 }
 
-function copyDirectoryRecursive(src, dest, isRoot = true) {
+function copyDirectoryRecursive(src, dest) {
   if (!fs.existsSync(dest)) {
     fs.mkdirSync(dest, { recursive: true });
   }
   const entries = fs.readdirSync(src, { withFileTypes: true });
   let count = 0;
-  let deferredRootIndex = null;
 
   for (const entry of entries) {
     if (
@@ -134,26 +132,12 @@ function copyDirectoryRecursive(src, dest, isRoot = true) {
     const srcEntry = path.join(src, entry.name);
     const destEntry = path.join(dest, entry.name);
 
-    if (isRoot && entry.name === 'index.html' && entry.isFile()) {
-      deferredRootIndex = srcEntry;
-      continue;
-    }
-
     if (entry.isDirectory()) {
-      count += copyDirectoryRecursive(srcEntry, destEntry, false);
+      count += copyDirectoryRecursive(srcEntry, destEntry);
     } else if (entry.isFile()) {
       fs.copyFileSync(srcEntry, destEntry);
       count++;
     }
-  }
-
-  // Keep user-provided root index.html in a separate download location so the hub page does not overwrite it
-  if (deferredRootIndex) {
-    const separateDir = resolveUniqueSubdir(dest, '_source');
-    const separateDirPath = path.join(dest, separateDir);
-    fs.mkdirSync(separateDirPath, { recursive: true });
-    fs.copyFileSync(deferredRootIndex, path.join(separateDirPath, 'index.html'));
-    count++;
   }
 
   return count;
@@ -237,6 +221,13 @@ function main() {
   for (const oldPath of candidateOwnedPaths) {
     const { cleanPath: cleanOldPath, destDir: oldDest } = validatePublicDestination(oldPath, 'stale hub path');
     if (!activePathSet.has(cleanOldPath)) {
+      for (const { cleanPath: activePath, srcDir } of validatedHubs) {
+        if (isSameOrAncestor(oldDest, srcDir) || isSameOrAncestor(srcDir, oldDest)) {
+          throw new Error(
+            `Invalid stale hub path "${cleanOldPath}": stale destination "${oldDest}" overlaps configured sourceDir "${srcDir}" for hub "${activePath}"`
+          );
+        }
+      }
       staleDestinations.push({ cleanPath: cleanOldPath, destDir: oldDest });
     }
   }
