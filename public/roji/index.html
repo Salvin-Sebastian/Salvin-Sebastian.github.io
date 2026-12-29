@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- hub-index-generator -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Roji • Custom File Hub | Salvin Sebastian</title>
@@ -743,7 +744,7 @@
 
   <!-- SCRIPT DATA & LOGIC -->
   <script>
-    const HUB_BASE = '/roji/';
+    const HUB_BASE = "/roji/";
     const fileData = [];
 
     const IMAGE_EXTS = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.bmp', '.ico', '.avif'];
@@ -968,6 +969,9 @@
     }
 
     function closeModal() {
+      modalBody.querySelectorAll('audio, video').forEach((media) => {
+        media.pause();
+      });
       modalBackdrop.classList.remove('open');
       document.body.style.overflow = 'auto';
       currentModalFile = null;

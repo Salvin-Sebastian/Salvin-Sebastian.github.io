@@ -140,15 +140,80 @@ function getQuestionSortValue(item) {
   return 999999;
 }
 
+const HUB_GENERATED_MARKER = '<!-- hub-index-generator -->';
+const HUB_MARKER_FILENAME = '.hub-generated';
+
+function normalizeRelPath(p) {
+  return String(p || '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+}
+
+function getDefaultZipName(cleanPath) {
+  const base = path.posix.basename(normalizeRelPath(cleanPath));
+  return `${base || 'hub'}_files.zip`;
+}
+
+function resolveZipName(hubConfig, localMeta, cleanPath) {
+  return (localMeta && localMeta.zipName) || (hubConfig && hubConfig.zipName) || getDefaultZipName(cleanPath);
+}
+
+function encodePathSegments(relPath) {
+  return String(relPath)
+    .split('/')
+    .map(encodeURIComponent)
+    .join('/');
+}
+
+function toSafeScriptJson(value) {
+  return JSON.stringify(value)
+    .replace(/<\/script/gi, '<\\/script')
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+function resolveUniqueSubdir(destDir, preferredName = '_source') {
+  let candidate = preferredName;
+  let counter = 1;
+  while (fs.existsSync(path.join(destDir, candidate))) {
+    candidate = `${preferredName}-${counter++}`;
+  }
+  return candidate;
+}
+
+function isGeneratedHubHtml(htmlContent) {
+  return (
+    htmlContent.includes(HUB_GENERATED_MARKER) ||
+    (htmlContent.includes('const HUB_BASE =') && htmlContent.includes('const fileData ='))
+  );
+}
+
+function preserveUserIndexIfPresent(destDir) {
+  const indexPath = path.join(destDir, 'index.html');
+  if (!fs.existsSync(indexPath) || !fs.statSync(indexPath).isFile()) {
+    return;
+  }
+  const existingHtml = fs.readFileSync(indexPath, 'utf8');
+  if (isGeneratedHubHtml(existingHtml)) {
+    return;
+  }
+  const separateDir = resolveUniqueSubdir(destDir, '_source');
+  const separateDirPath = path.join(destDir, separateDir);
+  fs.mkdirSync(separateDirPath, { recursive: true });
+  fs.renameSync(indexPath, path.join(separateDirPath, 'index.html'));
+}
+
 function generateHubIndex(hubConfig, destDir, localMeta = {}) {
-  const cleanPath = (hubConfig.path || 'roji').replace(/^\/+|\/+$/g, '');
-  const zipName = localMeta.zipName || hubConfig.zipName || `${cleanPath}_files.zip`;
+  const cleanPath = normalizeRelPath(hubConfig.path || 'roji') || 'roji';
+  const zipName = resolveZipName(hubConfig, localMeta, cleanPath);
   const zipAliases = new Set(hubConfig.zipAliases || []);
   const fileMetadata = localMeta.files || hubConfig.files || {};
 
   if (!fs.existsSync(destDir)) {
     fs.mkdirSync(destDir, { recursive: true });
   }
+
+  // Keep any user-provided index.html in a separate download location before scanning/overwriting
+  preserveUserIndexIfPresent(destDir);
 
   const allFiles = walkFiles(destDir).filter(({ relPath }) => {
     const base = path.basename(relPath);
@@ -263,13 +328,18 @@ function generateHubIndex(hubConfig, destDir, localMeta = {}) {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
 
-  // Safely embed JSON inside <script> (escape </script> sequences)
-  const safeJsonItems = JSON.stringify(items).replace(/<\/script/gi, '<\\/script');
+  const zipHref = zipItem
+    ? escapeXml(`/${encodePathSegments(cleanPath)}/${encodePathSegments(zipName)}`)
+    : '';
+
+  // Safely embed JSON inside <script> (escape </script> and every '<' sequence)
+  const safeJsonItems = toSafeScriptJson(items);
 
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  ${HUB_GENERATED_MARKER}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   ${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
   <title>${escapeXml(pageTitle)}</title>
@@ -886,7 +956,7 @@ function generateHubIndex(hubConfig, destDir, localMeta = {}) {
         <span class="current-badge">📁 ${escapeXml(cleanPath)}</span>
       </div>
       <div class="nav-actions">
-        ${zipItem ? `<a href="/${escapeXml(cleanPath)}/${encodeURI(zipName)}" download class="btn btn-primary">
+        ${zipItem ? `<a href="${zipHref}" download class="btn btn-primary">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           Download ZIP
         </a>` : ''}
@@ -926,7 +996,7 @@ function generateHubIndex(hubConfig, destDir, localMeta = {}) {
       </div>
 
       <div class="hero-ctas">
-        ${zipItem ? `<a href="/${escapeXml(cleanPath)}/${encodeURI(zipName)}" download class="btn btn-primary">
+        ${zipItem ? `<a href="${zipHref}" download class="btn btn-primary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           Download All Files (ZIP${zipSizeLabel})
         </a>` : ''}
@@ -1017,7 +1087,7 @@ function generateHubIndex(hubConfig, destDir, localMeta = {}) {
 
   <!-- SCRIPT DATA & LOGIC -->
   <script>
-    const HUB_BASE = '/${cleanPath}/';
+    const HUB_BASE = ${toSafeScriptJson(`/${cleanPath}/`)};
     const fileData = ${safeJsonItems};
 
     const IMAGE_EXTS = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.bmp', '.ico', '.avif'];
@@ -1242,6 +1312,9 @@ function generateHubIndex(hubConfig, destDir, localMeta = {}) {
     }
 
     function closeModal() {
+      modalBody.querySelectorAll('audio, video').forEach((media) => {
+        media.pause();
+      });
       modalBackdrop.classList.remove('open');
       document.body.style.overflow = 'auto';
       currentModalFile = null;
@@ -1327,6 +1400,7 @@ function generateHubIndex(hubConfig, destDir, localMeta = {}) {
 `;
 
   fs.writeFileSync(path.join(destDir, 'index.html'), html, 'utf8');
+  fs.writeFileSync(path.join(destDir, HUB_MARKER_FILENAME), `${cleanPath}\n`, 'utf8');
   console.log(`Successfully generated public/${cleanPath}/index.html (${items.length} items)`);
 }
 
@@ -1337,8 +1411,8 @@ function runStandalone() {
     const cfg = JSON.parse(fs.readFileSync(configPath, 'utf8'));
     for (const hub of (cfg.hubs || [])) {
       if (hub.enabled === false || !hub.path) continue;
-      const cleanPath = hub.path.replace(/^\/+|\/+$/g, '');
-      const srcDir = path.join(rootDir, hub.sourceDir || cleanPath);
+      const cleanPath = normalizeRelPath(hub.path);
+      const srcDir = path.join(rootDir, normalizeRelPath(hub.sourceDir || cleanPath));
       const destDir = path.join(rootDir, 'public', cleanPath);
       const localMetaPath = path.join(srcDir, 'hub.json');
       const localMeta = fs.existsSync(localMetaPath)
@@ -1349,7 +1423,17 @@ function runStandalone() {
   }
 }
 
-module.exports = { generateHubIndex, runStandalone };
+module.exports = {
+  HUB_GENERATED_MARKER,
+  HUB_MARKER_FILENAME,
+  generateHubIndex,
+  getDefaultZipName,
+  isGeneratedHubHtml,
+  normalizeRelPath,
+  resolveUniqueSubdir,
+  resolveZipName,
+  runStandalone
+};
 
 // Allow running directly for standalone regeneration of configured hubs
 if (require.main === module) {
