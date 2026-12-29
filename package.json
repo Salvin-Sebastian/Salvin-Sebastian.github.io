@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "prebuild": "node scripts/sync-roji.cjs",
-    "sync:roji": "node scripts/sync-roji.cjs",
+    "prebuild": "node scripts/sync-hubs.cjs",
+    "sync:hubs": "node scripts/sync-hubs.cjs",
+    "sync:roji": "node scripts/sync-hubs.cjs",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",

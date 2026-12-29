@@ -1,0 +1,19 @@
+{
+  "$schema_note": "Add, rename, or configure custom file hub paths here. Run `npm run sync:hubs` or `npm run build` after editing.",
+  "hubs": [
+    {
+      "path": "roji",
+      "sourceDir": "roji",
+      "enabled": true,
+      "noindex": true,
+      "pageTitle": "Roji • Custom File Hub | Salvin Sebastian",
+      "badge": "Custom File & Code Hub",
+      "title": "Roji",
+      "titleHighlight": "File Hub",
+      "description": "Browse, preview, copy, and download all saved programs, documents, media, and resources in one place.",
+      "zipName": "roji_files.zip",
+      "githubUrl": "https://github.com/Salvin-Sebastian/Salvin-Sebastian.github.io/tree/main/roji",
+      "footerText": "Custom File & Code Hub"
+    }
+  ]
+}

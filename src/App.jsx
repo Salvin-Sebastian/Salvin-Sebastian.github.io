@@ -14,11 +14,12 @@ import Certificates from './pages/Certificates';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
 import { useEffect } from 'react';
+import hubsConfig from '../custom-hubs.config.json';
 
-function RojiRedirect() {
+function HubRedirect({ targetPath }) {
   useEffect(() => {
-    window.location.replace('/roji/');
-  }, []);
+    window.location.replace(`/${targetPath}/`);
+  }, [targetPath]);
   return null;
 }
 
@@ -43,12 +44,31 @@ function App() {
         <Route path="/certificates" element={<Certificates />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/roji" element={<RojiRedirect />} />
-        <Route path="/roji/*" element={<RojiRedirect />} />
-        <Route path="/ROJI" element={<RojiRedirect />} />
-        <Route path="/ROJI/*" element={<RojiRedirect />} />
-        <Route path="/Roji" element={<RojiRedirect />} />
-        <Route path="/Roji/*" element={<RojiRedirect />} />
+        {(hubsConfig.hubs || [])
+          .filter((hub) => hub.enabled !== false && hub.path)
+          .flatMap((hub) => {
+            const clean = hub.path.replace(/^\/+|\/+$/g, '');
+            const variants = Array.from(
+              new Set([
+                clean,
+                clean.toLowerCase(),
+                clean.toUpperCase(),
+                clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase(),
+              ])
+            );
+            return variants.flatMap((variant) => [
+              <Route
+                key={`${variant}-root`}
+                path={`/${variant}`}
+                element={<HubRedirect targetPath={clean} />}
+              />,
+              <Route
+                key={`${variant}-sub`}
+                path={`/${variant}/*`}
+                element={<HubRedirect targetPath={clean} />}
+              />,
+            ]);
+          })}
       </Routes>
       <Footer />
 

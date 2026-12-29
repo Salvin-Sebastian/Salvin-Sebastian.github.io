@@ -34,9 +34,28 @@ jobs:
         run: npm run build
       - name: Copy index to 404 for routing
         run: cp dist/index.html dist/404.html
-      - name: Support case variations for Roji folder
+      - name: Support case variations for custom hub folders
         run: |
-          cp -r dist/roji dist/Roji 2>/dev/null || true
+          node -e "
+            const fs = require('fs');
+            const cfg = JSON.parse(fs.readFileSync('custom-hubs.config.json', 'utf8'));
+            for (const hub of (cfg.hubs || [])) {
+              if (hub.enabled === false || !hub.path) continue;
+              const p = hub.path.replace(/^\/+|\/+$/g, '');
+              const src = 'dist/' + p;
+              if (!fs.existsSync(src)) continue;
+              const variants = new Set([
+                p.toLowerCase(),
+                p.toUpperCase(),
+                p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()
+              ]);
+              for (const v of variants) {
+                if (v && v !== p && !fs.existsSync('dist/' + v)) {
+                  fs.cpSync(src, 'dist/' + v, { recursive: true });
+                }
+              }
+            }
+          "
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact

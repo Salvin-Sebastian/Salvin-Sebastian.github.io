@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Roji • Neural Networks Practical Lab | Salvin Sebastian</title>
-  <meta name="description" content="Browse, preview, and download all 23 Neural Networks practical programs, PyTorch & TensorFlow implementations, CNN, RNN, GAN, Clustering, and PCA exam solutions.">
+  <title>Roji • Custom File Hub | Salvin Sebastian</title>
+  <meta name="description" content="Browse, preview, copy, and download all saved programs, documents, media, and resources in one place.">
   <link rel="icon" type="image/x-icon" href="/icons/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -387,6 +387,7 @@
       align-items: center;
       gap: 12px;
       font-weight: 600;
+      flex-wrap: wrap;
     }
     .file-icon {
       font-size: 20px;
@@ -403,6 +404,7 @@
       font-family: var(--font-mono);
       font-size: 13px;
       cursor: pointer;
+      word-break: break-all;
     }
     .file-link:hover {
       color: var(--accent-cyan);
@@ -417,6 +419,8 @@
     }
     .badge-q { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); font-family: var(--font-mono); }
     .badge-py { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-pdf { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-media { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
     .badge-zip { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
     .badge-bat { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
     .badge-doc { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
@@ -474,7 +478,7 @@
       color: #c084fc;
     }
 
-    /* MODAL CODE / VIEWER */
+    /* MODAL CODE / MEDIA VIEWER */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -513,22 +517,28 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
     .modal-title-wrap {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
     .modal-filename {
       font-family: var(--font-mono);
       font-size: 15px;
       font-weight: 700;
       color: var(--text-heading);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .modal-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
     .modal-body {
       padding: 20px;
@@ -608,10 +618,7 @@
         <span class="current-badge">📁 roji</span>
       </div>
       <div class="nav-actions">
-        <a href="/roji/neural_networks_practical.zip" download class="btn btn-primary">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Download ZIP
-        </a>
+        
       </div>
     </div>
   </header>
@@ -621,37 +628,34 @@
     <section class="hero-section">
       <div class="hero-badge">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-        BCA / MCA Syllabus • Neural Networks Practical
+        Custom File &amp; Code Hub
       </div>
-      <h1 class="hero-title">Neural Networks <span>Lab Hub</span></h1>
+      <h1 class="hero-title">Roji <span>File Hub</span></h1>
       <p class="hero-desc">
-        Complete collection of 23 practical programs, genuine PyTorch & TensorFlow implementations, expected outputs, CNN, RNN, GAN, and exam solutions.
+        Browse, preview, copy, and download all saved programs, documents, media, and resources in one place.
       </p>
 
       <div class="stats-row">
         <div class="stat-pill">
-          <strong>23</strong>
-          <span>Python Practicals</span>
+          <strong>0</strong>
+          <span>Saved Files</span>
         </div>
         <div class="stat-pill">
-          <strong>1 to 22</strong>
-          <span>Syllabus Questions</span>
+          <strong>0</strong>
+          <span>Code & Scripts</span>
         </div>
         <div class="stat-pill">
-          <strong>PyTorch & TF</strong>
-          <span>Modern Deep Learning</span>
+          <strong>All Formats</strong>
+          <span>Preview & Copy</span>
         </div>
         <div class="stat-pill">
           <strong>100%</strong>
-          <span>Offline Ready</span>
+          <span>ZIP Downloadable</span>
         </div>
       </div>
 
       <div class="hero-ctas">
-        <a href="/roji/neural_networks_practical.zip" download class="btn btn-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Download All Code (ZIP)
-        </a>
+        
         <a href="https://github.com/Salvin-Sebastian/Salvin-Sebastian.github.io/tree/main/roji" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
           View on GitHub
@@ -664,21 +668,16 @@
       <div class="controls-top">
         <div class="search-box">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="searchInput" class="search-input" placeholder="Search by name, question #, topic (e.g. 'cnn', 'rnn', 'gan', 'xor', 'kmeans', '06')... [/]" autocomplete="off">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by file name, number, topic, or type... [/]" autocomplete="off">
           <button id="searchClear" class="search-clear">✕</button>
         </div>
         <div class="filter-tabs">
-          <button class="tab-btn active" data-cat="all">All</button>
-          <button class="tab-btn" data-cat="nn">NN & PyTorch (01-09)</button>
-          <button class="tab-btn" data-cat="cnn">CNN & Vision (10-17, 19)</button>
-          <button class="tab-btn" data-cat="advanced">RNN, GAN & ML (18, 20-22)</button>
-          <button class="tab-btn" data-cat="manuals">Documentation</button>
-          <button class="tab-btn" data-cat="config">Setup & ZIP</button>
+          <button class="tab-btn active" data-cat="all">All (0)</button>
         </div>
       </div>
       <div class="controls-meta">
-        <span id="resultCount">Showing 27 files</span>
-        <span>Click any row to preview or copy code</span>
+        <span id="resultCount">Showing 0 files</span>
+        <span>Click any row to preview, copy, or download</span>
       </div>
     </div>
 
@@ -706,8 +705,8 @@
       <div class="modal-header">
         <div class="modal-title-wrap">
           <span id="modalIcon" class="file-icon">📄</span>
-          <span id="modalFilename" class="modal-filename">filename.py</span>
-          <span id="modalBadge" class="badge-tag badge-py">PY</span>
+          <span id="modalFilename" class="modal-filename">filename</span>
+          <span id="modalBadge" class="badge-tag badge-py">FILE</span>
         </div>
         <div class="modal-actions">
           <button id="modalCopyBtn" class="action-btn copy">
@@ -737,29 +736,42 @@
   <footer class="site-footer">
     <div class="container">
       <p>
-        Neural Networks Practical Lab Solutions • Maintained by <a href="/">Salvin Sebastian</a> • Hosted on GitHub Pages
+        Custom File &amp; Code Hub • Maintained by <a href="/">Salvin Sebastian</a> • Hosted on GitHub Pages
       </p>
     </div>
   </footer>
 
   <!-- SCRIPT DATA & LOGIC -->
   <script>
-    const fileData = [{"name":"neural_networks_practical.zip","ext":".zip","size":12190,"sizeFormatted":"11.9 KB","category":"config","q":"","title":"All-in-One Neural Networks ZIP Bundle","desc":"Complete downloadable archive containing all 23 practical programs, setup script, requirements, and documentation.","expected":"Compressed ZIP archive.","hasCode":false,"code":null},{"name":"README.md","ext":".md","size":4091,"sizeFormatted":"4.0 KB","category":"manuals","q":"","title":"Laboratory Documentation & Guide","desc":"Comprehensive markdown documentation with syllabus question list, run instructions, and setup steps.","expected":"Markdown syllabus documentation.","hasCode":true,"code":"# Neural Networks Practical Programs\n\nBCA / MCA Semester Practical Examination - Neural Networks Lab Programs (PyTorch & TensorFlow).\n\n## Requirements & Installation\n\n### Option 1: 1-Click Setup (Windows)\nDouble-click `setup.bat` or run:\n```cmd\nsetup.bat\n```\n\n### Option 2: Using pip\nInstall dependencies using pip:\n```bash\npip install -r requirements.txt\n```\n\nVerify your installation:\n```bash\npython -c \"import torch, torchvision, tensorflow as tf, numpy, matplotlib, sklearn; print('Neural Networks Environment Ready!')\"\n```\n\n## List of Practical Programs\n\n| Q# | Program Title | Filename | Description |\n|---|---|---|---|\n| 01 | Basic neural network using TensorFlow | `01_basic_nn_tensorflow.py` | Single Dense neuron learns y = 2x |\n| 02 | Basic neural network using PyTorch | `02_basic_nn_pytorch.py` | nn.Linear(1,1) trained with SGD to learn y = 2x |\n| 03 | Single artificial neuron using NumPy | `03_single_neuron_numpy.py` | Output = inputs . weights + bias |\n| 04 | Visualize activation functions (Sigmoid vs ReLU) | `04_visualize_activation_functions.py` | Plots both activation functions over -5 to 5 |\n| 05 | Feedforward neural network - forward propagation | `05_feedforward_nn_forward_propagation.py` | Linear -> ReLU -> Linear on a small dataset |\n| 06 | Train a neural network on a small dataset (XOR) - original lab code | `06_xor_neural_network_original.py` | 2 hidden sigmoid units, SGD lr=0.5 |\n| 06B | XOR - improved version (recommended for exam) | `06b_xor_neural_network_improved.py` | 4 hidden units, Adam, BCE loss; converges reliably |\n| 07 | Backpropagation for a simple expression | `07_backpropagation_simple_expression.py` | y = x^2 + 3x + 1; dy/dx at x = 2 is 7 |\n| 08 | Gradient descent - loss vs epochs for different learning rates | `08_gradient_descent_learning_rates.py` | Plots loss curves for lr = 0.1 and lr = 0.01 |\n| 09 | Basic classifier using PyTorch | `09_basic_classifier_pytorch.py` | Logistic unit (Linear + Sigmoid) with BCE loss |\n| 10 | 2D convolution on an image using PyTorch | `10_conv2d_image_pytorch.py` | Vertical edge kernel applied to a 5x5 image (output 3x3) |\n| 11 | Edge detection, blurring and sharpening filters | `11_edge_blur_sharpen_filters.py` | Applies three different kernels to the same image |\n| 12 | Visualize the feature map after convolution | `12_visualize_feature_map.py` | Prints the feature map and displays it as a grayscale image |\n| 13 | Output dimensions of a convolution layer for different stride and padding | `13_conv_dimensions_stride_padding.py` | Input 32x32, kernel 3. Shows 4 stride/padding combinations |\n| 14 | Simple CNN architecture for image classification | `14_simple_cnn_image_classification.py` | Conv -> ReLU -> MaxPool -> Flatten -> Linear |\n| 15 | Max Pooling vs Average Pooling | `15_max_pooling_vs_avg_pooling.py` | Same 4x4 input pooled with 2x2 windows using both methods |\n| 16 | Dimensionality reduction effect of pooling | `16_pooling_dimensionality_reduction.py` | Shows the shape before and after 2x2 max pooling |\n| 17 | Transfer learning using pre-trained ResNet18 | `17_transfer_learning_resnet18.py` | Freezes backbone, replaces final layer for 5 classes, trains 3 epochs |\n| 18 | Basic RNN to predict the next value in a sequence | `18_basic_rnn_sequence_prediction.py` | Trains on sequences [1,2,3]->4, [2,3,4]->5, [3,4,5]->6 |\n| 19 | Simple CNN-based image classification model | `19_cnn_image_classification_model.py` | Displays random input image, runs CNN, prints shape & class |\n| 20 | Basic GAN to generate synthetic images | `20_basic_gan_synthetic_images.py` | Generator maps noise (100) to 28x28; discriminator outputs score |\n| 21 | K-Means clustering using PyTorch | `21_kmeans_clustering_pytorch.py` | Manual K-Means (k=3) on 2D dataset; plots clusters and centroids |\n| 22 | PCA on the Iris dataset using PyTorch | `22_pca_iris_pytorch.py` | Covariance matrix, eigen-decomposition, top 2 principal components |\n\n## How to Run\n\nRun any program directly from the project directory:\n\n```bash\npython 01_basic_nn_tensorflow.py\npython 02_basic_nn_pytorch.py\n```\n"},{"name":"01_basic_nn_tensorflow.py","ext":".py","size":461,"sizeFormatted":"461 B","category":"nn","q":"01","title":"Basic Neural Network using TensorFlow","desc":"Single Dense neuron learns y = 2x. Compiled with SGD optimizer and MSE loss over 100 epochs to predict y for x=4.0.","expected":"Predicted Output: [[8.000...]] (approximating 8.0)","hasCode":true,"code":"import numpy as np\nimport tensorflow as tf\ntf.random.set_seed(42)\nfrom tensorflow.keras.models import Sequential\nfrom tensorflow.keras.layers import Dense\n\nx = np.array([[1.0], [2.0], [3.0]])\ny = np.array([[2.0], [4.0], [6.0]])\n\nmodel = Sequential([Dense(1, input_shape=(1,))])\nmodel.compile(optimizer='sgd', loss='mean_squared_error')\nmodel.fit(x, y, epochs=100, verbose=0)\n\nprediction = model.predict(np.array([[4.0]]))\nprint(\"Predicted Output:\", prediction)\n"},{"name":"02_basic_nn_pytorch.py","ext":".py","size":477,"sizeFormatted":"477 B","category":"nn","q":"02","title":"Basic Neural Network using PyTorch","desc":"nn.Linear(1, 1) trained with SGD (lr=0.01) to learn y = 2x with MSE loss over 100 epochs, predicting for x=4.0.","expected":"Predicted Output: ~7.99... (approximating 8.0)","hasCode":true,"code":"import torch\nimport torch.nn as nn\ntorch.manual_seed(42)\n\nX = torch.tensor([[1.0], [2.0], [3.0]])\ny = torch.tensor([[2.0], [4.0], [6.0]])\n\nmodel = nn.Linear(1, 1)\nloss_fn = nn.MSELoss()\noptimizer = torch.optim.SGD(model.parameters(), lr=0.01)\n\nfor epoch in range(100):\n    output = model(X)\n    loss = loss_fn(output, y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n\nprediction = model(torch.tensor([[4.0]]))\nprint(\"Predicted Output:\", prediction.item())\n"},{"name":"03_single_neuron_numpy.py","ext":".py","size":226,"sizeFormatted":"226 B","category":"nn","q":"03","title":"Single Artificial Neuron using NumPy","desc":"Fundamental linear neuron forward pass: Output = np.dot(inputs, weights) + bias with inputs=[2, 3], weights=[0.5, 0.8], bias=1.","expected":"Inputs: [2 3], Weights: [0.5 0.8], Bias: 1, Output: 4.4","hasCode":true,"code":"import numpy as np\n\ninputs = np.array([2, 3])\nweights = np.array([0.5, 0.8])\nbias = 1\n\noutput = np.dot(inputs, weights) + bias\n\nprint(\"Inputs:\", inputs)\nprint(\"Weights:\", weights)\nprint(\"Bias:\", bias)\nprint(\"Output:\", output)\n"},{"name":"04_visualize_activation_functions.py","ext":".py","size":230,"sizeFormatted":"230 B","category":"nn","q":"04","title":"Visualize Activation Functions (Sigmoid vs ReLU)","desc":"Plots standard Sigmoid (1 / (1 + exp(-x))) and ReLU (max(0, x)) curves over interval [-5, 5] using NumPy and Matplotlib.","expected":"Matplotlib curves displaying Sigmoid (0 to 1 S-curve) alongside non-linear ReLU (0 for x<0, linear for x>=0).","hasCode":true,"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(-5, 5, 100)\nsigmoid = 1 / (1 + np.exp(-x))\nrelu = np.maximum(0, x)\n\nplt.plot(x, sigmoid, label=\"Sigmoid\")\nplt.plot(x, relu, label=\"ReLU\")\nplt.legend()\nplt.show()\n"},{"name":"05_feedforward_nn_forward_propagation.py","ext":".py","size":248,"sizeFormatted":"248 B","category":"nn","q":"05","title":"Feedforward Neural Network - Forward Propagation","desc":"PyTorch Sequential model (Linear(1,2) -> ReLU -> Linear(2,1)) executing forward propagation pass on a small 1D dataset.","expected":"Output tensor of shape (4, 1) with transformed linear activations.","hasCode":true,"code":"import torch\nimport torch.nn as nn\ntorch.manual_seed(42)\n\nX = torch.tensor([[1.0], [2.0], [3.0], [4.0]])\n\nmodel = nn.Sequential(\n    nn.Linear(1, 2),\n    nn.ReLU(),\n    nn.Linear(2, 1)\n)\n\noutput = model(X)\nprint(\"Output:\", output.detach().numpy())\n"},{"name":"06_xor_neural_network_original.py","ext":".py","size":668,"sizeFormatted":"668 B","category":"nn","q":"06","title":"Train Neural Network on XOR (Original Lab Code)","desc":"2 hidden sigmoid units trained with SGD (lr=0.5) over 5000 epochs to solve non-linear XOR logic gate. (See 06B for improved version).","expected":"Predicted probabilities for [[0,0], [0,1], [1,0], [1,1]] approximating [0, 1, 1, 0].","hasCode":true,"code":"import torch\nimport torch.nn as nn\ntorch.manual_seed(42)\n\nX = torch.tensor([[0.0, 0.0],\n                  [0.0, 1.0],\n                  [1.0, 0.0],\n                  [1.0, 1.0]])\n\ny = torch.tensor([[0.0],\n                  [1.0],\n                  [1.0],\n                  [0.0]])\n\nmodel = nn.Sequential(\n    nn.Linear(2, 2),\n    nn.Sigmoid(),\n    nn.Linear(2, 1),\n    nn.Sigmoid()\n)\n\nloss_fn = nn.MSELoss()\noptimizer = torch.optim.SGD(model.parameters(), lr=0.5)\n\nfor epoch in range(5000):\n    output = model(X)\n    loss = loss_fn(output, y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n\nprediction = model(X)\nprint(prediction.detach().numpy())\n"},{"name":"06b_xor_neural_network_improved.py","ext":".py","size":774,"sizeFormatted":"774 B","category":"nn","q":"06B","title":"XOR Logic Gate - Improved Version (Adam + BCE)","desc":"4 hidden units with Adam optimizer (lr=0.1) and BCELoss for 100% reliable convergence on XOR; prints continuous probabilities and rounded binary classes.","expected":"Predicted Probabilities: [[~0.0], [~1.0], [~1.0], [~0.0]] and Predicted Classes: [[0.], [1.], [1.], [0.]].","hasCode":true,"code":"import torch\nimport torch.nn as nn\ntorch.manual_seed(42)\n\nX = torch.tensor([[0.0, 0.0],\n                  [0.0, 1.0],\n                  [1.0, 0.0],\n                  [1.0, 1.0]])\n\ny = torch.tensor([[0.0],\n                  [1.0],\n                  [1.0],\n                  [0.0]])\n\nmodel = nn.Sequential(\n    nn.Linear(2, 4),\n    nn.Sigmoid(),\n    nn.Linear(4, 1),\n    nn.Sigmoid()\n)\n\nloss_fn = nn.BCELoss()\noptimizer = torch.optim.Adam(model.parameters(), lr=0.1)\n\nfor epoch in range(5000):\n    output = model(X)\n    loss = loss_fn(output, y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n\nprediction = model(X)\nprint(\"Predicted Probabilities:\\n\", prediction.detach().numpy())\nprint(\"Predicted Classes:\\n\", (prediction > 0.5).float().detach().numpy())\n"},{"name":"07_backpropagation_simple_expression.py","ext":".py","size":115,"sizeFormatted":"115 B","category":"nn","q":"07","title":"Backpropagation for a Simple Mathematical Expression","desc":"Computes exact analytical gradient using PyTorch Autograd: y = x^2 + 3x + 1; computes dy/dx at x = 2.0 (expected dy/dx = 2(2) + 3 = 7).","expected":"Gradient: tensor(7.)","hasCode":true,"code":"import torch\n\nx = torch.tensor(2.0, requires_grad=True)\ny = x**2 + 3*x + 1\ny.backward()\nprint(\"Gradient:\", x.grad)\n"},{"name":"08_gradient_descent_learning_rates.py","ext":".py","size":567,"sizeFormatted":"567 B","category":"nn","q":"08","title":"Gradient Descent - Loss vs Epochs for Different Learning Rates","desc":"Simulates parameter optimization for y = w * x (x=2, y=4) comparing convergence loss curves between learning rates lr = 0.1 and lr = 0.01 over 20 epochs.","expected":"Comparative Matplotlib plot displaying rapid loss drop for lr=0.1 vs slower descent for lr=0.01.","hasCode":true,"code":"import torch\nimport matplotlib.pyplot as plt\n\nx = torch.tensor(2.0)\ny = torch.tensor(4.0)\nlearning_rates = [0.1, 0.01]\n\nfor lr in learning_rates:\n    w = torch.tensor(0.0, requires_grad=True)\n    losses = []\n    for epoch in range(20):\n        y_pred = w * x\n        loss = (y_pred - y) ** 2\n        losses.append(loss.item())\n        loss.backward()\n        with torch.no_grad():\n            w -= lr * w.grad\n        w.grad.zero_()\n    plt.plot(losses, label=f\"LR = {lr}\")\n\nplt.xlabel(\"Epochs\")\nplt.ylabel(\"Loss\")\nplt.title(\"Loss vs Epochs\")\nplt.legend()\nplt.show()\n"},{"name":"09_basic_classifier_pytorch.py","ext":".py","size":608,"sizeFormatted":"608 B","category":"nn","q":"09","title":"Basic Binary Classifier using PyTorch","desc":"Single logistic unit (Linear + Sigmoid) trained with BCE loss and SGD (lr=0.1) to classify 1D threshold dataset into binary classes {0, 1}.","expected":"Predicted Probabilities close to [0, 0, 1, 1] and Predicted Classes [[0.], [0.], [1.], [1.]].","hasCode":true,"code":"import torch\nimport torch.nn as nn\nimport torch.optim as optim\ntorch.manual_seed(42)\n\nX = torch.tensor([[1.0], [2.0], [3.0], [4.0]])\ny = torch.tensor([[0.0], [0.0], [1.0], [1.0]])\n\nmodel = nn.Sequential(\n    nn.Linear(1, 1),\n    nn.Sigmoid()\n)\n\ncriterion = nn.BCELoss()\noptimizer = optim.SGD(model.parameters(), lr=0.1)\n\nfor epoch in range(100):\n    outputs = model(X)\n    loss = criterion(outputs, y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n\npredictions = model(X)\nprint(\"Predicted Probabilities:\", predictions.detach())\nprint(\"\\nPredicted Classes:\", (predictions > 0.5).float())\n"},{"name":"10_conv2d_image_pytorch.py","ext":".py","size":529,"sizeFormatted":"529 B","category":"cnn","q":"10","title":"2D Convolution on an Image using PyTorch","desc":"Applies 3x3 vertical edge detection kernel on a 5x5 matrix using torch.nn.functional.conv2d producing a 3x3 convolution feature map.","expected":"Input 5x5 image, 3x3 vertical edge kernel, and resulting 3x3 filtered convolution tensor.","hasCode":true,"code":"import torch\n\nimage = torch.tensor([\n    [1, 2, 3, 0, 1],\n    [4, 5, 6, 1, 2],\n    [7, 8, 9, 2, 3],\n    [1, 2, 3, 4, 5],\n    [6, 7, 8, 9, 0]\n], dtype=torch.float32)\n\nimage = image.unsqueeze(0).unsqueeze(0)\n\nkernel = torch.tensor([\n    [1, 0, -1],\n    [1, 0, -1],\n    [1, 0, -1]\n], dtype=torch.float32)\n\nkernel = kernel.unsqueeze(0).unsqueeze(0)\n\noutput = torch.nn.functional.conv2d(image, kernel)\n\nprint(\"Input Image:\\n\", image.squeeze())\nprint(\"\\nKernel:\\n\", kernel.squeeze())\nprint(\"\\nConvolution Output:\\n\", output.squeeze())\n"},{"name":"11_edge_blur_sharpen_filters.py","ext":".py","size":1085,"sizeFormatted":"1.1 KB","category":"cnn","q":"11","title":"Edge Detection, Blurring, and Sharpening Filter Kernels","desc":"Applies three classic spatial convolution kernels (Vertical Edge, 3x3 Box Blur, Laplacian Sharpening) on the same 5x5 image tensor.","expected":"Comparative terminal printout of Edge Detection, Averaging Blur, and Sharpened convolution outputs.","hasCode":true,"code":"import torch\n\nimage = torch.tensor([\n    [1, 2, 3, 0, 1],\n    [4, 5, 6, 1, 2],\n    [7, 8, 9, 2, 3],\n    [1, 2, 3, 4, 5],\n    [6, 7, 8, 9, 0]\n], dtype=torch.float32)\n\nimage = image.unsqueeze(0).unsqueeze(0)\n\nedge_filter = torch.tensor([\n    [1, 0, -1],\n    [1, 0, -1],\n    [1, 0, -1]\n], dtype=torch.float32)\nedge_filter = edge_filter.unsqueeze(0).unsqueeze(0)\n\nblur_filter = torch.tensor([\n    [1/9, 1/9, 1/9],\n    [1/9, 1/9, 1/9],\n    [1/9, 1/9, 1/9]\n], dtype=torch.float32)\nblur_filter = blur_filter.unsqueeze(0).unsqueeze(0)\n\nsharpen_filter = torch.tensor([\n    [0, -1, 0],\n    [-1, 5, -1],\n    [0, -1, 0]\n], dtype=torch.float32)\nsharpen_filter = sharpen_filter.unsqueeze(0).unsqueeze(0)\n\nedge_output = torch.nn.functional.conv2d(image, edge_filter)\nblur_output = torch.nn.functional.conv2d(image, blur_filter)\nsharpen_output = torch.nn.functional.conv2d(image, sharpen_filter)\n\nprint(\"Input Image:\\n\", image.squeeze())\nprint(\"\\nEdge Detection Output:\\n\", edge_output.squeeze())\nprint(\"\\nBlur Output:\\n\", blur_output.squeeze())\nprint(\"\\nSharpen Output:\\n\", sharpen_output.squeeze())\n"},{"name":"12_visualize_feature_map.py","ext":".py","size":640,"sizeFormatted":"640 B","category":"cnn","q":"12","title":"Visualize Feature Map after Convolution","desc":"Computes 2D convolution with a vertical edge filter and visualizes the resulting spatial feature activations as a grayscale Matplotlib heatmap with colorbar.","expected":"Feature map tensor values and grayscale visual display of filtered edge intensities.","hasCode":true,"code":"import torch\nimport matplotlib.pyplot as plt\n\nimage = torch.tensor([\n    [1, 2, 3, 0, 1],\n    [4, 5, 6, 1, 2],\n    [7, 8, 9, 2, 3],\n    [1, 2, 3, 4, 5],\n    [6, 7, 8, 9, 0]\n], dtype=torch.float32)\n\nimage = image.unsqueeze(0).unsqueeze(0)\n\nkernel = torch.tensor([\n    [1, 0, -1],\n    [1, 0, -1],\n    [1, 0, -1]\n], dtype=torch.float32)\n\nkernel = kernel.unsqueeze(0).unsqueeze(0)\n\nfeature_map = torch.nn.functional.conv2d(image, kernel)\nfeature_map = feature_map.squeeze()\n\nprint(\"Feature Map:\\n\", feature_map)\n\nfeature_map = feature_map.detach().numpy()\nplt.imshow(feature_map, cmap=\"gray\")\nplt.title(\"Feature Map\")\nplt.colorbar()\nplt.show()\n"},{"name":"13_conv_dimensions_stride_padding.py","ext":".py","size":696,"sizeFormatted":"696 B","category":"cnn","q":"13","title":"Convolution Output Dimensions for Stride & Padding","desc":"Applies 3x3 convolution on 32x32 input across 4 combinations: (Stride=1, Pad=0 -> 30x30), (Stride=2, Pad=0 -> 15x15), (Stride=1, Pad=1 -> 32x32), (Stride=2, Pad=1 -> 16x16).","expected":"Output shapes: [1, 1, 30, 30], [1, 1, 15, 15], [1, 1, 32, 32], and [1, 1, 16, 16].","hasCode":true,"code":"import torch\nimport torch.nn as nn\n\nimage = torch.randn(1, 1, 32, 32)\n\nconv1 = nn.Conv2d(1, 1, kernel_size=3, stride=1, padding=0)\noutput1 = conv1(image)\nprint(\"Stride = 1, Padding = 0\")\nprint(\"Output Shape:\", output1.shape)\n\nconv2 = nn.Conv2d(1, 1, kernel_size=3, stride=2, padding=0)\noutput2 = conv2(image)\nprint(\"\\nStride = 2, Padding = 0\")\nprint(\"Output Shape:\", output2.shape)\n\nconv3 = nn.Conv2d(1, 1, kernel_size=3, stride=1, padding=1)\noutput3 = conv3(image)\nprint(\"\\nStride = 1, Padding = 1\")\nprint(\"Output Shape:\", output3.shape)\n\nconv4 = nn.Conv2d(1, 1, kernel_size=3, stride=2, padding=1)\noutput4 = conv4(image)\nprint(\"\\nStride = 2, Padding = 1\")\nprint(\"Output Shape:\", output4.shape)\n"},{"name":"14_simple_cnn_image_classification.py","ext":".py","size":363,"sizeFormatted":"363 B","category":"cnn","q":"14","title":"Simple CNN Architecture for Image Classification","desc":"Conv2d(1,8,3) -> ReLU -> MaxPool2d(2) -> Flatten -> Linear(8*13*13, 10). Demonstrates shape transitions for a 28x28 grayscale image.","expected":"Model architecture definition, input shape (1, 1, 28, 28), and output class scores tensor of shape (1, 10).","hasCode":true,"code":"import torch\nimport torch.nn as nn\n\nmodel = nn.Sequential(\n    nn.Conv2d(1, 8, 3),\n    nn.ReLU(),\n    nn.MaxPool2d(2),\n    nn.Flatten(),\n    nn.Linear(8 * 13 * 13, 10)\n)\n\nprint(model)\n\nimage = torch.randn(1, 1, 28, 28)\noutput = model(image)\n\nprint(\"Input shape:\", image.shape)\nprint(\"Output Shape:\", output.shape)\nprint(\"Output (Class Scores):\", output.detach())\n"},{"name":"15_max_pooling_vs_avg_pooling.py","ext":".py","size":496,"sizeFormatted":"496 B","category":"cnn","q":"15","title":"Max Pooling vs Average Pooling","desc":"Downsamples a 4x4 feature matrix using 2x2 spatial pooling comparing MaxPool2d (extracts maximum intensity) with AvgPool2d (computes local mean).","expected":"Original 4x4 matrix, 2x2 Max Pooling output [[6, 8], [14, 16]], and 2x2 Average Pooling output [[3.5, 5.5], [11.5, 13.5]].","hasCode":true,"code":"import torch\nimport torch.nn as nn\n\ndata = torch.tensor([[[[1, 2, 3, 4],\n                       [5, 6, 7, 8],\n                       [9, 10, 11, 12],\n                       [13, 14, 15, 16]]]], dtype=torch.float32)\n\nmax_pool = nn.MaxPool2d(2)\nmax_output = max_pool(data)\n\navg_pool = nn.AvgPool2d(kernel_size=2)\navg_output = avg_pool(data)\n\nprint(\"Input Feature Map:\\n\", data.squeeze())\nprint(\"Max Pooling Output:\\n\", max_output.squeeze())\nprint(\"Average Pooling Output:\\n\", avg_output.squeeze())\n"},{"name":"16_pooling_dimensionality_reduction.py","ext":".py","size":433,"sizeFormatted":"433 B","category":"cnn","q":"16","title":"Dimensionality Reduction Effect of Pooling","desc":"Demonstrates spatial dimension compression and parameter reduction using 2x2 max pooling on a 4x4 feature tensor.","expected":"Input shape (1, 1, 4, 4) downsampled 4x into output shape (1, 1, 2, 2).","hasCode":true,"code":"import torch\nimport torch.nn as nn\n\nfeature_map = torch.tensor([[[[1, 2, 3, 4],\n                              [5, 6, 7, 8],\n                              [9, 10, 11, 12],\n                              [13, 14, 15, 16]]]], dtype=torch.float32)\n\nprint(\"Input Shape:\", feature_map.shape)\n\nmax_pool = nn.MaxPool2d(2)\noutput = max_pool(feature_map)\n\nprint(\"Output Shape:\", output.shape)\nprint(\"\\nOutput Feature Map:\\n\", output.squeeze())\n"},{"name":"17_transfer_learning_resnet18.py","ext":".py","size":732,"sizeFormatted":"732 B","category":"cnn","q":"17","title":"Transfer Learning using Pre-trained ResNet18","desc":"Loads pre-trained ResNet18, freezes convolutional backbone weights, replaces final FC classification layer for 5 target classes, and fine-tunes with Adam optimizer.","expected":"Training progress across 3 epochs and inference output shape (1, 5) with predicted target class.","hasCode":true,"code":"import torch\nimport torch.nn as nn\nfrom torchvision import models\n\nmodel = models.resnet18(weights='DEFAULT')\n\nfor param in model.parameters():\n    param.requires_grad = False\n\nmodel.fc = nn.Linear(model.fc.in_features, 5)\n\ncriterion = nn.CrossEntropyLoss()\noptimizer = torch.optim.Adam(model.fc.parameters(), lr=0.001)\n\nimages = torch.rand(4, 3, 224, 224)\nlabels = torch.tensor([0, 1, 2, 3])\n\nfor epoch in range(3):\n    output = model(images)\n    loss = criterion(output, labels)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n\ntest_image = torch.rand(1, 3, 224, 224)\nwith torch.no_grad():\n    result = model(test_image)\n\nprint(\"Output Shape :\", result.shape)\nprint(\"Predicted Class :\", result.argmax().item())\n"},{"name":"18_basic_rnn_sequence_prediction.py","ext":".py","size":763,"sizeFormatted":"763 B","category":"advanced","q":"18","title":"Basic RNN to Predict Next Value in Sequence","desc":"Trains an Elman RNN (input_size=1, hidden_size=5) + Linear head on sequences [1,2,3]->4, [2,3,4]->5, [3,4,5]->6 to forecast the next numerical value following [4,5,6].","expected":"Predicted continuous value close to 7.0 (target next value in sequence).","hasCode":true,"code":"import torch\nimport torch.nn as nn\n\nX = torch.tensor([\n    [[1.0], [2.0], [3.0]],\n    [[2.0], [3.0], [4.0]],\n    [[3.0], [4.0], [5.0]]\n])\n\ny = torch.tensor([\n    [4.0],\n    [5.0],\n    [6.0]\n])\n\nrnn = nn.RNN(input_size=1, hidden_size=5, batch_first=True)\nfc = nn.Linear(5, 1)\n\ncriterion = nn.MSELoss()\noptimizer = torch.optim.Adam(list(rnn.parameters()) + list(fc.parameters()), lr=0.01)\n\nfor epoch in range(1000):\n    output, _ = rnn(X)\n    prediction = fc(output[:, -1, :])\n    loss = criterion(prediction, y)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n\ntest = torch.tensor([\n    [[4.0], [5.0], [6.0]]\n])\n\nwith torch.no_grad():\n    output, _ = rnn(test)\n    prediction = fc(output[:, -1, :])\n\nprint(\"Predicted Value:\", prediction.item())\n"},{"name":"19_cnn_image_classification_model.py","ext":".py","size":472,"sizeFormatted":"472 B","category":"cnn","q":"19","title":"CNN-based Image Classification Model Inference","desc":"Renders an input sample image with Matplotlib, passes through a 5-layer CNN, and outputs class logits and predicted class index (argmax).","expected":"Matplotlib grayscale input image plot, Output Shape: (1, 10), class logits, and predicted class index.","hasCode":true,"code":"import torch\nimport torch.nn as nn\nimport matplotlib.pyplot as plt\n\nmodel = nn.Sequential(\n    nn.Conv2d(1, 8, 3),\n    nn.ReLU(),\n    nn.MaxPool2d(2),\n    nn.Flatten(),\n    nn.Linear(8 * 13 * 13, 10)\n)\n\nimage = torch.rand(1, 1, 28, 28)\nplt.imshow(image.squeeze().numpy(), cmap=\"gray\")\nplt.title(\"Input Image\")\nplt.show()\n\noutput = model(image)\nprint(\"Output Shape:\", output.shape)\nprint(\"Output Scores:\", output.detach())\nprint(\"Predicted Class:\", output.argmax().item())\n"},{"name":"20_basic_gan_synthetic_images.py","ext":".py","size":607,"sizeFormatted":"607 B","category":"advanced","q":"20","title":"Basic GAN to Generate Synthetic Images","desc":"Constructs Generator (Linear 100->128->784->Sigmoid) mapping latent noise to 28x28 image and Discriminator (Linear 784->128->1->Sigmoid) outputting real/fake authenticity score.","expected":"28x28 generated synthetic image plot, generated shape (28, 28), and discriminator score.","hasCode":true,"code":"import torch\nimport torch.nn as nn\nimport matplotlib.pyplot as plt\n\ngenerator = nn.Sequential(\n    nn.Linear(100, 128),\n    nn.ReLU(),\n    nn.Linear(128, 784),\n    nn.Sigmoid()\n)\n\ndiscriminator = nn.Sequential(\n    nn.Linear(784, 128),\n    nn.ReLU(),\n    nn.Linear(128, 1),\n    nn.Sigmoid()\n)\n\nnoise = torch.rand(1, 100)\nfake_image = generator(noise)\nscore = discriminator(fake_image)\n\nfake_image = fake_image.view(28, 28)\nplt.imshow(fake_image.detach().numpy(), cmap=\"gray\")\nplt.title(\"Generated Image\")\nplt.show()\n\nprint(\"Generated Image Shape:\", fake_image.shape)\nprint(\"Real/Fake Score:\", score.item())\n"},{"name":"21_kmeans_clustering_pytorch.py","ext":".py","size":1038,"sizeFormatted":"1.0 KB","category":"advanced","q":"21","title":"K-Means Clustering using PyTorch","desc":"Pure PyTorch tensor implementation of K-Means clustering (k=3) on 30 2D data points using torch.cdist for pairwise Euclidean distance and centroid updating.","expected":"Converged centroids coordinates and 2D scatter plot showing 3 colored clusters with red \"X\" centroid markers.","hasCode":true,"code":"import torch\nimport matplotlib.pyplot as plt\n\nX = torch.tensor([\n    [25, 79], [34, 51], [22, 53], [27, 78], [33, 59],\n    [33, 74], [31, 73], [22, 57], [35, 69], [34, 75],\n    [67, 51], [54, 32], [57, 40], [43, 47], [50, 53],\n    [57, 36], [59, 35], [52, 58], [65, 59], [47, 50],\n    [49, 25], [48, 20], [35, 14], [33, 12], [44, 20],\n    [45, 5], [38, 29], [43, 27], [51, 81], [46, 7]\n], dtype=torch.float32)\n\nk = 3\ncentroids = X[torch.randperm(X.size(0))[:k]]\n\nfor i in range(10):\n    distances = torch.cdist(X, centroids)\n    labels = distances.argmin(dim=1)\n    new_centroids = torch.stack([\n        X[labels == j].mean(dim=0) for j in range(k)\n    ])\n    centroids = new_centroids\n\nprint(\"Centroids:\")\nprint(centroids)\n\nX_np = X.numpy()\nlabels_np = labels.numpy()\ncentroids_np = centroids.numpy()\n\nplt.scatter(X_np[:, 0], X_np[:, 1], c=labels_np, s=50, alpha=0.5)\nplt.scatter(centroids_np[:, 0], centroids_np[:, 1], c=\"red\", s=200, marker=\"X\")\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.title(\"K-Means Clustering using PyTorch\")\nplt.show()\n"},{"name":"22_pca_iris_pytorch.py","ext":".py","size":845,"sizeFormatted":"845 B","category":"advanced","q":"22","title":"PCA on Iris Dataset using PyTorch","desc":"Performs Principal Component Analysis from scratch using PyTorch: mean centering, sample covariance matrix, eigen-decomposition (torch.linalg.eigh), and projection onto top 2 PCs.","expected":"Sorted eigenvalues, top 2 principal components, first 5 transformed coordinates, Original Shape (150, 4), and Reduced Shape (150, 2).","hasCode":true,"code":"from sklearn.datasets import load_iris\nimport torch\n\niris = load_iris()\nX = torch.tensor(iris.data, dtype=torch.float32)\n\nX_centered = X - X.mean(dim=0)\ncov_matrix = torch.cov(X_centered.T)\n\neigenvalues, eigenvectors = torch.linalg.eigh(cov_matrix)\nidx = torch.argsort(eigenvalues, descending=True)\neigenvalues = eigenvalues[idx]\neigenvectors = eigenvectors[:, idx]\n\nk = 2\nprincipal_components = eigenvectors[:, :k]\nX_pca = X_centered @ principal_components\n\nprint(\"Eigenvalues:\")\nprint(eigenvalues)\nprint(\"Principal Components:\")\nprint(principal_components)\nprint(\"First Principal Component (PC1):\")\nprint(principal_components[:, 0])\nprint(\"Second Principal Component (PC2):\")\nprint(principal_components[:, 1])\nprint(\"Transformed Data (first 5 samples):\")\nprint(X_pca[:5])\nprint(\"Original Shape:\", X.shape)\nprint(\"Reduced Shape:\", X_pca.shape)\n"},{"name":"requirements.txt","ext":".txt","size":59,"sizeFormatted":"59 B","category":"config","q":"","title":"Python Dependencies","desc":"Python package requirements file specifying torch, torchvision, tensorflow, numpy, matplotlib, and scikit-learn.","expected":"Pip requirements definition.","hasCode":true,"code":"torch\ntorchvision\ntensorflow\nnumpy\nmatplotlib\nscikit-learn\n"},{"name":"setup.bat","ext":".bat","size":942,"sizeFormatted":"942 B","category":"config","q":"","title":"1-Click Windows Setup Script","desc":"Automated batch script to check Python, upgrade pip, install all dependencies from requirements.txt, and verify installation.","expected":"Windows batch automation script.","hasCode":true,"code":"@echo off\necho ===================================================\necho Setting up Neural Networks Practical Environment...\necho ===================================================\n\npython --version\nif errorlevel 1 (\n    echo [ERROR] Python is not installed or not in PATH. Please install Python.\n    pause\n    exit /b 1\n)\n\necho.\necho Installing required packages from requirements.txt...\npython -m pip install -r requirements.txt\n\necho.\necho Verifying installation...\npython -c \"import torch, torchvision, tensorflow as tf, numpy, matplotlib, sklearn; print('[SUCCESS] Neural Networks Environment Ready! PyTorch:', torch.__version__, '| TensorFlow:', tf.__version__, '| NumPy:', numpy.__version__)\"\n\necho.\necho ===================================================\necho Setup complete! You can now run any of the practical programs:\necho Example: python 01_basic_nn_tensorflow.py\necho ===================================================\npause\n"}];
+    const HUB_BASE = '/roji/';
+    const fileData = [];
+
+    const IMAGE_EXTS = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.bmp', '.ico', '.avif'];
+    const VIDEO_EXTS = ['.mp4', '.webm', '.mov'];
+    const AUDIO_EXTS = ['.mp3', '.wav', '.ogg', '.flac', '.m4a'];
 
     function getIcon(file) {
-      if (file.name.endsWith('.pdf')) return '📕';
-      if (file.name.endsWith('.zip')) return '📦';
-      if (file.name.endsWith('.py')) return '🐍';
-      if (file.name.endsWith('.md')) return '📝';
-      if (file.name.endsWith('.bat')) return '⚙️';
+      if (file.ext === '.pdf') return '📕';
+      if (file.ext === '.zip' || file.ext === '.tar' || file.ext === '.gz' || file.ext === '.7z' || file.ext === '.rar') return '📦';
+      if (file.ext === '.py') return '🐍';
+      if (file.ext === '.js' || file.ext === '.jsx' || file.ext === '.ts' || file.ext === '.tsx') return '⚡';
+      if (file.ext === '.html' || file.ext === '.css' || file.ext === '.scss') return '🌐';
+      if (file.ext === '.ipynb') return '📓';
+      if (file.ext === '.md') return '📝';
+      if (file.ext === '.bat' || file.ext === '.sh' || file.ext === '.ps1') return '⚙️';
+      if (file.ext === '.json' || file.ext === '.yaml' || file.ext === '.yml') return '🧩';
+      if (IMAGE_EXTS.includes(file.ext)) return '🖼️';
+      if (VIDEO_EXTS.includes(file.ext)) return '🎬';
+      if (AUDIO_EXTS.includes(file.ext)) return '🎵';
       return '📄';
     }
 
-    function getBadgeClass(ext) {
-      if (ext === '.py') return 'badge-py';
+    function getBadgeClass(ext, category) {
       if (ext === '.pdf') return 'badge-pdf';
-      if (ext === '.zip') return 'badge-zip';
-      if (ext === '.bat') return 'badge-bat';
+      if (ext === '.zip' || ext === '.tar' || ext === '.gz' || ext === '.7z' || ext === '.rar') return 'badge-zip';
+      if (ext === '.bat' || ext === '.sh' || ext === '.ps1') return 'badge-bat';
+      if (category === 'media' || IMAGE_EXTS.includes(ext) || VIDEO_EXTS.includes(ext) || AUDIO_EXTS.includes(ext)) return 'badge-media';
+      if (category === 'code') return 'badge-py';
       return 'badge-doc';
     }
 
@@ -782,6 +794,10 @@
     const toastMsg = document.getElementById('toastMsg');
 
     let currentModalFile = null;
+
+    function buildFileUrl(fileName) {
+      return HUB_BASE + fileName.split('/').map(encodeURIComponent).join('/');
+    }
 
     function showToast(text) {
       toastMsg.innerText = text;
@@ -811,12 +827,18 @@
           item.name.toLowerCase().includes(q) ||
           item.title.toLowerCase().includes(q) ||
           item.desc.toLowerCase().includes(q) ||
+          item.ext.toLowerCase().includes(q) ||
           (item.q && ('q' + item.q).toLowerCase().includes(q)) ||
           (item.q && item.q.toLowerCase().includes(q));
         return matchesCategory && matchesQuery;
       });
 
       resultCount.innerText = 'Showing ' + filtered.length + ' of ' + fileData.length + ' files';
+
+      if (fileData.length === 0) {
+        filesBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 40px; color: var(--text-muted);">No files saved here yet. Add files to this folder and run sync to display them.</td></tr>';
+        return;
+      }
 
       if (filtered.length === 0) {
         filesBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 40px; color: var(--text-muted);">No matching files found. Try a different search term.</td></tr>';
@@ -825,38 +847,40 @@
 
       filesBody.innerHTML = filtered.map(item => {
         const icon = getIcon(item);
-        const badge = getBadgeClass(item.ext);
-        const extName = item.ext.replace('.', '').toUpperCase() || 'FILE';
+        const badge = getBadgeClass(item.ext, item.category);
+        const extName = item.ext ? item.ext.replace('.', '').toUpperCase() : 'FILE';
+        const fileUrl = buildFileUrl(item.name);
+        const safeName = escapeHtml(item.name);
 
         return `
-          <tr data-file="${item.name}">
+          <tr data-file="${safeName}">
             <td>
               <div class="col-name">
                 <span class="file-icon">${icon}</span>
-                <span class="file-link" onclick="openFileViewer('${item.name}')">${item.name}</span>
-                ${item.q ? `<span class="badge-tag badge-q">Q${item.q}</span>` : ''}
-                <span class="badge-tag ${badge}">${extName}</span>
+                <span class="file-link" data-action="view">${safeName}</span>
+                ${item.q ? `<span class="badge-tag badge-q">Q${escapeHtml(item.q)}</span>` : ''}
+                <span class="badge-tag ${badge}">${escapeHtml(extName)}</span>
               </div>
             </td>
             <td>
               <div class="col-desc">
-                <div class="col-title">${item.title}</div>
-                <div class="col-sub">${item.desc}</div>
+                <div class="col-title">${escapeHtml(item.title)}</div>
+                <div class="col-sub">${escapeHtml(item.desc)}</div>
               </div>
             </td>
             <td>
-              <div class="col-size">${item.sizeFormatted}</div>
+              <div class="col-size">${escapeHtml(item.sizeFormatted)}</div>
             </td>
             <td class="col-actions">
-              <button class="action-btn" onclick="openFileViewer('${item.name}')" title="Preview file">
+              <button class="action-btn" data-action="view" title="Preview file">
                 👁️ View
               </button>
               ${item.hasCode ? `
-                <button class="action-btn copy" onclick="copyFileCode('${item.name}')" title="Copy code">
+                <button class="action-btn copy" data-action="copy" title="Copy code">
                   📋 Copy
                 </button>
               ` : ''}
-              <a href="/roji/${item.name}" download class="action-btn download" title="Download raw file">
+              <a href="${fileUrl}" download class="action-btn download" title="Download raw file">
                 ⬇️ Download
               </a>
             </td>
@@ -869,32 +893,74 @@
       const file = fileData.find(f => f.name === fileName);
       if (!file) return;
 
+      const fileUrl = buildFileUrl(file.name);
+      const extLabel = file.ext ? file.ext.replace('.', '').toUpperCase() : 'FILE';
+
       currentModalFile = file;
       modalFilename.innerText = file.name;
       modalIcon.innerText = getIcon(file);
-      modalBadge.className = 'badge-tag ' + getBadgeClass(file.ext);
-      modalBadge.innerText = file.q ? ('Q' + file.q + ' • ' + file.ext.replace('.', '').toUpperCase()) : file.ext.replace('.', '').toUpperCase();
-      modalDownloadBtn.href = '/roji/' + file.name;
+      modalBadge.className = 'badge-tag ' + getBadgeClass(file.ext, file.category);
+      modalBadge.innerText = file.q ? ('Q' + file.q + ' • ' + extLabel) : extLabel;
+      modalDownloadBtn.href = fileUrl;
 
-      if (file.hasCode && file.code) {
+      if (file.hasCode && file.code !== null) {
         modalCopyBtn.style.display = 'inline-flex';
         modalBody.innerHTML =
           '<div style="margin-bottom: 14px;">' +
-            '<h3 style="color:#f8fafc; font-size:16px; margin-bottom:4px;">' + file.title + '</h3>' +
-            '<p style="color:#94a3b8; font-size:13px;">' + file.desc + '</p>' +
-            (file.expected ? '<p style="color:#38bdf8; font-size:12px; margin-top:4px;"><strong>Expected Output:</strong> ' + file.expected + '</p>' : '') +
+            '<h3 style="color:#f8fafc; font-size:16px; margin-bottom:4px;">' + escapeHtml(file.title) + '</h3>' +
+            '<p style="color:#94a3b8; font-size:13px;">' + escapeHtml(file.desc) + '</p>' +
+            (file.expected ? '<p style="color:#38bdf8; font-size:12px; margin-top:4px;"><strong>Expected Output:</strong> ' + escapeHtml(file.expected) + '</p>' : '') +
           '</div>' +
           '<pre class="code-block"><code>' + escapeHtml(file.code) + '</code></pre>';
+      } else if (file.ext === '.pdf') {
+        modalCopyBtn.style.display = 'none';
+        modalBody.innerHTML = '<div style="text-align:center;">' +
+          '<div style="margin-bottom: 14px;">' +
+            '<h3 style="color:#f8fafc; margin-bottom:6px;">' + escapeHtml(file.title) + '</h3>' +
+            '<p style="color:#94a3b8; font-size:13px; margin-bottom: 14px;">' + escapeHtml(file.desc) + '</p>' +
+            '<div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;">' +
+              '<a href="' + fileUrl + '" target="_blank" class="btn btn-primary">Open Full PDF in New Tab</a>' +
+              '<a href="' + fileUrl + '" download class="btn btn-ghost">Download PDF (' + escapeHtml(file.sizeFormatted) + ')</a>' +
+            '</div>' +
+          '</div>' +
+          '<iframe src="' + fileUrl + '" title="' + escapeHtml(file.name) + '" style="width:100%; height:56vh; border-radius:8px; border:1px solid rgba(255,255,255,0.12); background:#090c13;"></iframe>' +
+          '</div>';
+      } else if (IMAGE_EXTS.includes(file.ext)) {
+        modalCopyBtn.style.display = 'none';
+        modalBody.innerHTML = '<div style="text-align:center; padding: 12px;">' +
+          '<h3 style="color:#f8fafc; margin-bottom:8px;">' + escapeHtml(file.title) + ' (' + escapeHtml(file.name) + ')</h3>' +
+          '<p style="color:#94a3b8; font-size:13px; margin-bottom:18px;">' + escapeHtml(file.desc) + '</p>' +
+          '<img src="' + fileUrl + '" alt="' + escapeHtml(file.name) + '" style="max-width:100%; max-height:480px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); box-shadow:0 8px 30px rgba(0,0,0,0.6);">' +
+          '<div style="margin-top:16px;"><a href="' + fileUrl + '" download class="btn btn-ghost">Download Image (' + escapeHtml(file.sizeFormatted) + ')</a></div>' +
+          '</div>';
+      } else if (VIDEO_EXTS.includes(file.ext)) {
+        modalCopyBtn.style.display = 'none';
+        modalBody.innerHTML = '<div style="text-align:center; padding: 12px;">' +
+          '<h3 style="color:#f8fafc; margin-bottom:8px;">' + escapeHtml(file.title) + '</h3>' +
+          '<p style="color:#94a3b8; font-size:13px; margin-bottom:18px;">' + escapeHtml(file.desc) + '</p>' +
+          '<video src="' + fileUrl + '" controls style="max-width:100%; max-height:480px; border-radius:8px; border:1px solid rgba(255,255,255,0.15);"></video>' +
+          '</div>';
+      } else if (AUDIO_EXTS.includes(file.ext)) {
+        modalCopyBtn.style.display = 'none';
+        modalBody.innerHTML = '<div style="text-align:center; padding: 30px;">' +
+          '<h3 style="color:#f8fafc; margin-bottom:8px;">' + escapeHtml(file.title) + '</h3>' +
+          '<p style="color:#94a3b8; font-size:13px; margin-bottom:20px;">' + escapeHtml(file.desc) + '</p>' +
+          '<audio src="' + fileUrl + '" controls style="width:100%; max-width:480px;"></audio>' +
+          '</div>';
       } else if (file.ext === '.zip') {
         modalCopyBtn.style.display = 'none';
         modalBody.innerHTML = '<div style="text-align:center; padding: 40px;">' +
-          '<h3 style="color:#f8fafc; margin-bottom:12px;">All-in-One Neural Networks ZIP Bundle (' + file.sizeFormatted + ')</h3>' +
-          '<p style="color:#94a3b8; margin-bottom: 24px;">Contains all 23 practical Python programs, setup.bat, and requirements.txt.</p>' +
-          '<a href="/roji/' + file.name + '" download class="btn btn-primary">Download Complete ZIP Archive</a>' +
+          '<h3 style="color:#f8fafc; margin-bottom:12px;">' + escapeHtml(file.title) + ' (' + escapeHtml(file.sizeFormatted) + ')</h3>' +
+          '<p style="color:#94a3b8; margin-bottom: 24px;">' + escapeHtml(file.desc) + '</p>' +
+          '<a href="' + fileUrl + '" download class="btn btn-primary">Download Complete ZIP Archive</a>' +
           '</div>';
       } else {
         modalCopyBtn.style.display = 'none';
-        modalBody.innerHTML = '<div style="text-align:center; padding: 40px;"><p style="color:#94a3b8;">Binary file. Please use the download button above.</p></div>';
+        modalBody.innerHTML = '<div style="text-align:center; padding: 40px;">' +
+          '<h3 style="color:#f8fafc; margin-bottom:10px;">' + escapeHtml(file.title) + '</h3>' +
+          '<p style="color:#94a3b8; margin-bottom:20px;">' + escapeHtml(file.desc) + '</p>' +
+          '<a href="' + fileUrl + '" download class="btn btn-primary">Download File (' + escapeHtml(file.sizeFormatted) + ')</a>' +
+          '</div>';
       }
 
       modalBackdrop.classList.add('open');
@@ -909,19 +975,31 @@
 
     function copyFileCode(fileName) {
       const file = fileData.find(f => f.name === fileName);
-      if (file && file.code) {
+      if (file && file.code !== null) {
         copyToClipboard(file.code, file.name);
       }
     }
 
     function escapeHtml(text) {
-      return text
+      return String(text)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
     }
+
+    // Event delegation on table rows
+    filesBody.addEventListener('click', (e) => {
+      const actionEl = e.target.closest('[data-action]');
+      if (!actionEl) return;
+      const row = actionEl.closest('tr[data-file]');
+      if (!row) return;
+      const fileName = row.getAttribute('data-file');
+      const action = actionEl.getAttribute('data-action');
+      if (action === 'view') openFileViewer(fileName);
+      else if (action === 'copy') copyFileCode(fileName);
+    });
 
     // Event Listeners
     searchInput.addEventListener('input', (e) => {
@@ -953,7 +1031,7 @@
     });
 
     modalCopyBtn.addEventListener('click', () => {
-      if (currentModalFile && currentModalFile.code) {
+      if (currentModalFile && currentModalFile.code !== null) {
         copyToClipboard(currentModalFile.code, currentModalFile.name);
       }
     });
